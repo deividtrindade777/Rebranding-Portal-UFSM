@@ -212,7 +212,7 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
   .documento{flex-direction:column;align-items:stretch}
   .documento-acao{justify-content:space-between}
 
-  .bottom-nav{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px env(safe-area-inset-bottom);border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 16px #0f34601a}
+  .bottom-nav{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px env(safe-area-inset-bottom);border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 16px #0f34601a}
   .bottom-nav button{position:relative;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#4f6f95}
   .bottom-nav b{font-size:11.5px;font-weight:600;line-height:1.15;text-align:center}
   .bottom-nav button.active{color:var(--navy)}
@@ -502,3 +502,60 @@ button.ag-chip:hover{filter:brightness(.97)}
 .cad-campo dd{margin:0;font-weight:700;text-align:right}
 .cad-bloco .sv-aviso{margin:12px 0 0}
 @media(max-width:800px){.cad-campo{flex-direction:column;gap:2px}.cad-campo dd{text-align:left}}
+
+/* Matriz curricular */
+.mz-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px;margin-bottom:12px;padding:18px 22px;border:1px solid var(--card-borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
+.mz-progresso{flex:1 1 320px}
+.mz-progresso p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.mz-contagem{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.mz-contagem li{display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:10px;background:#f4f7fb;color:var(--muted);font-size:13px}
+.mz-contagem b{color:var(--ink);font-size:18px}
+.mz-contagem .aprovada{background:#e9f6ee}.mz-contagem .andamento{background:#eaf3fb}.mz-contagem .solicitada{background:#f3ecf8}
+.mz-dica{display:flex;align-items:center;gap:6px;margin:0 0 16px;color:var(--muted);font-size:13px}
+.mz-corpo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.mz-lateral{position:sticky;top:16px}
+.mz-semestres{display:flex;flex-direction:column;gap:20px}
+.mz-semestre-cab{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.mz-semestre-cab h3{margin:0;font-size:15px}
+.mz-semestre-cab span{color:var(--muted);font-size:13px}
+.mz-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mz-disc{position:relative;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border:1px solid var(--card-borda);border-radius:14px;background:#fff;text-align:left;transition:opacity .15s,box-shadow .15s}
+.mz-disc:hover:not(:disabled){box-shadow:var(--sombra)}
+.mz-disc:disabled{cursor:default;border-style:dashed;background:#fafcfe}
+.mz-disc code{color:var(--muted);font:600 11.5px 'JetBrains Mono'}
+.mz-disc b{font-size:14px;line-height:1.25}
+.mz-meta{color:var(--muted);font-size:12px}
+.mz-situacao{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:6px;font-size:12px;font-weight:700}
+.mz-disc.aprovada{background:#f3faf5;border-color:#cfe9d8}.mz-disc.aprovada .mz-situacao{color:#14612f}
+.mz-disc.andamento{background:#f1f7fd;border-color:#c5dcf2}.mz-disc.andamento .mz-situacao{color:#0f4f86}
+.mz-disc.solicitada{background:#f8f3fb;border-color:#e2d2ee}.mz-disc.solicitada .mz-situacao{color:#5a2f78}
+.mz-disc.cursar .mz-situacao{color:var(--muted)}
+.mz-disc.apagada{opacity:.38}
+.mz-disc.selecionada{box-shadow:0 0 0 2px var(--navy)}
+.mz-disc.anterior{box-shadow:0 0 0 2px #b26b00}
+.mz-disc.posterior{box-shadow:0 0 0 2px #0e7a73}
+.mz-tag{position:absolute;top:-9px;right:10px;padding:2px 8px;border-radius:8px;color:#fff;font-size:11px;font-weight:800}
+.mz-tag.anterior{background:#9a5c00}.mz-tag.posterior{background:#0e6b65}
+.mz-detalhe{padding:18px;border:1px solid var(--card-borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
+.mz-detalhe-topo{display:flex;justify-content:space-between;gap:10px}
+.mz-detalhe-topo code{color:var(--muted);font:600 12px 'JetBrains Mono'}
+.mz-detalhe h3{margin:3px 0 0;font-size:17px}
+.mz-detalhe-meta{margin:6px 0 0;color:var(--muted);font-size:13px}
+.mz-detalhe-sit{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#f4f7fb;font-weight:700;font-size:13.5px}
+.mz-detalhe-sit.aprovada{background:#e9f6ee;color:#14612f}.mz-detalhe-sit.andamento{background:#eaf3fb;color:#0f4f86}.mz-detalhe-sit.solicitada{background:#f3ecf8;color:#5a2f78}
+.mz-aviso{margin:8px 0 0;font-size:13px;font-weight:600}
+.mz-aviso.ok{color:#14612f}.mz-aviso.pendente{color:#7a5200}
+.mz-detalhe h4{margin:16px 0 6px;color:#3d5f86;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.mz-rel{margin:0;padding:0;list-style:none}
+.mz-rel li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #edf2f7}
+.mz-rel li:last-child{border:0}
+.mz-rel .link{min-height:40px;text-align:left;white-space:normal}
+.mz-mini{flex:none;color:var(--muted);font-size:12px;font-weight:700}
+.mz-mini.aprovada{color:#14612f}.mz-mini.andamento{color:#0f4f86}.mz-mini.solicitada{color:#5a2f78}
+.mz-vazio{margin:0;color:var(--muted);font-size:13px}
+.mz-vazio-lateral{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);text-align:center}
+.mz-vazio-lateral p{margin:0}
+.mz-detalhe-inline{display:none;margin-top:12px}
+@media(max-width:1180px){.mz-corpo{grid-template-columns:1fr}.mz-lateral{display:none}.mz-detalhe-inline{display:block}}
+@media(max-width:800px){.mz-grade{grid-template-columns:1fr 1fr}.mz-disc{min-height:104px;padding:10px 11px}.mz-disc b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.mz-disc{transition:none}}

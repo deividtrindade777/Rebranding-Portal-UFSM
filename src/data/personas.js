@@ -15,7 +15,7 @@ const ana = {
   matricula: '202610451',
   indiceDesempenho: '8,12',
   creditosCursados: 24,
-  creditosTotais: 180,
+  creditosTotais: 128, // créditos iguais aos da matriz curricular (src/data/matriz.js)
   cadastro: { ingresso: '2026/1', centro: 'Centro de Tecnologia', email: 'ana.souza@acad.ufsm.br', celular: '(55) 99123-4567', cidade: 'Santa Maria – RS' },
   notificacoes: [
     { titulo: 'Nota lançada', texto: 'Estruturas de Dados · Trabalho 1: 8,5', destino: 'notas' },
@@ -76,8 +76,8 @@ const rafael = {
   semestreDoCurso: '7º semestre',
   matricula: '202110233',
   indiceDesempenho: '7,64',
-  creditosCursados: 152,
-  creditosTotais: 196,
+  creditosCursados: 118,
+  creditosTotais: 144,
   cadastro: { ingresso: '2023/2', centro: 'Centro de Tecnologia', email: 'rafael.martins@acad.ufsm.br', celular: '(55) 99876-5432', cidade: 'Santa Maria – RS' },
   notificacoes: [
     { titulo: 'Nota lançada', texto: 'Sistemas Distribuídos · Prova 1: 8,5', destino: 'notas' },

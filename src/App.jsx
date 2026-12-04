@@ -5,6 +5,7 @@ import BottomNav from './components/BottomNav.jsx'
 import Inicio from './screens/Inicio.jsx'
 import NotasFrequencia from './screens/NotasFrequencia.jsx'
 import MeuCadastro from './screens/MeuCadastro.jsx'
+import MatrizCurricular from './screens/MatrizCurricular.jsx'
 import Servicos from './screens/Servicos.jsx'
 import Matricula from './matricula/Matricula.jsx'
 import { periodoMatricula, personaDaUrl } from './data/personas.js'
@@ -42,6 +43,7 @@ export default function App() {
     notas: <NotasFrequencia aluno={aluno} abrir={disciplinaAberta} />,
     matricula: <Matricula aluno={aluno} solicitacao={solicitacao} onRegistrar={setSolicitacao} onVoltar={() => navegar('inicio')} />,
     cadastro: <MeuCadastro aluno={aluno} />,
+    matriz: <MatrizCurricular aluno={aluno} solicitacao={solicitacao} />,
     servicos: <Servicos onNavegar={navegar} />,
   }
 
