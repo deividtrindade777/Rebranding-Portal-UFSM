@@ -1,8 +1,7 @@
 import { periodoMatricula } from '../data/personas.js'
 
-// ESBOÇO — pertence à frente Matrícula (Cenário 1, Cena 1 do MoLIC).
+// Frente Matrícula — Cenário 1, Cena 1 do MoLIC: aviso prioritário e atalho "Realizar Matrícula" no Início.
 // Contrato com a base: recebe `onRealizarMatricula`, que leva à tela de matrícula.
-// Quem assumir a frente pode refazer o visual à vontade, mantendo a prop.
 export default function AvisoMatricula({ onRealizarMatricula }) {
   if (!periodoMatricula.aberto) return null
   return (

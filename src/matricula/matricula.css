@@ -1,0 +1,140 @@
+/* Frente Matrícula — Cenário 1. Classes com prefixo mat- para não colidir com a base. */
+
+.mat{--teal:#0e7a73}
+.mat-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mat h3:focus,.mat-titulo-etapa:focus{outline:0}
+.mat .botao:disabled{background:#9fb2c8;cursor:not-allowed}
+.botao.secundario{border:1px solid #9fbad6;background:#fff;color:var(--navy)}
+.botao.secundario:hover{background:#edf5fd}
+
+/* Guia de etapas */
+.mat-etapas{display:flex;gap:8px;margin:0 0 22px;padding:0;list-style:none;counter-reset:etapa}
+.mat-etapas li{flex:1;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted)}
+.mat-etapas li>span[aria-hidden]{width:28px;height:28px;flex:none;display:grid;place-items:center;border:2px solid #b7cbe2;border-radius:50%;font-weight:800}
+.mat-etapas li.atual{border-color:var(--navy);box-shadow:inset 0 -3px var(--navy);color:var(--ink)}
+.mat-etapas li.atual>span[aria-hidden]{border-color:var(--navy);background:var(--navy);color:#fff}
+.mat-etapas li.feita{color:#14612f}
+.mat-etapas li.feita>span[aria-hidden]{border-color:var(--green);background:var(--green);color:#fff}
+
+.mat-titulo-etapa{margin:0 0 14px;font-size:17px}
+.mat-subtitulo{margin:0 0 12px;color:#3d5f86;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.mat-orientacao{margin:-6px 0 18px;color:var(--muted)}
+
+/* Dica contextual (Req 07) */
+.mat-dica{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;padding:14px 18px;border:1px solid #bcd6ef;border-left:5px solid var(--link);border-radius:10px;background:#f1f7fd}
+.mat-dica p{margin:4px 0 0;max-width:820px;color:#2c4f75;line-height:1.5}
+
+/* Etapa 1: seleção */
+.mat-selecao{display:grid;grid-template-columns:minmax(340px,1fr) minmax(460px,1.15fr);gap:28px;align-items:start}
+.mat-coluna-grade{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.mat-disciplinas{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.mat-disciplina{--course:#1e6595;padding:16px 16px 12px;border:1px solid #c9dbef;border-left:4px solid var(--course);border-radius:11px;background:#fff}
+.mat-disciplina.green,.mat-resumo li.green{--course:var(--green)}
+.mat-disciplina.purple,.mat-resumo li.purple{--course:var(--purple)}
+.mat-disciplina.yellow,.mat-resumo li.yellow{--course:var(--yellow)}
+.mat-disciplina.teal,.mat-resumo li.teal{--course:var(--teal)}
+.mat-disciplina-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.mat-disciplina h5{margin:4px 0 0;font-size:15px}
+.mat-tipo{padding:5px 9px;border-radius:14px;background:#edf4f8;color:#11577e;font-size:12px;font-weight:700;white-space:nowrap}
+.mat-tipo.optativa{background:#f3eefa;color:#5a2f78}
+.mat-turma{width:100%;min-height:44px;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;border:1px solid #d2dfec;border-radius:9px;text-align:left}
+.mat-turma:hover{border-color:#8fb2d6;background:#f8fbfe}
+.mat-turma.escolhida{border-color:var(--course);background:#f2f8fc;box-shadow:inset 0 0 0 1px var(--course)}
+.mat-turma.conflito{border-color:#c84233;background:#fff4f2;box-shadow:inset 0 0 0 1px #c84233}
+.mat-check{width:24px;height:24px;display:grid;place-items:center;border:2px solid #9fb2c8;border-radius:6px;color:#fff;font-weight:800}
+.mat-turma.escolhida .mat-check{border-color:var(--course);background:var(--course)}
+.mat-turma.conflito .mat-check{border-color:#c84233;background:#c84233}
+.mat-turma-info b,.mat-turma-info span{display:block}
+.mat-turma-info b{font-size:14px}
+.mat-turma-info span{margin-top:3px;color:var(--muted);font-size:13px}
+.mat .mat-sala{color:var(--ink);font-weight:700}
+.mat .mat-sala:before{content:"📍 ";font-weight:400}
+.mat-vagas{color:var(--muted);font-size:12px;white-space:nowrap}
+
+/* Alerta de conflito (Processamento 1) */
+.mat-alerta{padding:14px 16px;border:1px solid #f1c2bd;border-left:5px solid #c84233;border-radius:10px;background:#fff4f2;color:#6f1610}
+.mat-alerta>b{font-size:15px}
+.mat-alerta p{margin:6px 0 0;line-height:1.5}
+.mat-alerta-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* Grade semanal */
+.mat-grade{position:relative;padding:16px;border:1px solid #c9dbef;border-radius:12px;background:#fff}
+.mat-tabela{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.mat-tabela caption{margin-bottom:8px;text-align:left;font-size:15px;font-weight:800}
+.mat-tabela thead th{padding:4px;color:#3d5f86;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.mat-tabela abbr{text-decoration:none}
+.mat-tabela tbody th{width:58px;padding:4px;color:var(--ink);font:600 12px 'JetBrains Mono';text-align:left;vertical-align:top}
+.mat-tabela tbody th small{display:block;margin-top:3px;color:var(--muted)}
+.mat-tabela td{height:78px;padding:3px;border-radius:7px;background:#f4f7fb;vertical-align:top}
+.mat-tabela td.choque{background:repeating-linear-gradient(135deg,#fde8e6 0 8px,#fff4f2 8px 16px);box-shadow:inset 0 0 0 2px #c84233}
+.mat-aula{--course:#1e6595;min-width:0;overflow-wrap:anywhere;hyphens:auto;padding:6px 7px;border-left:3px solid var(--course);border-radius:5px;background:#fff;font-size:11.5px;line-height:1.3;box-shadow:0 1px 2px #0f346018}
+.mat-aula+.mat-aula{margin-top:3px}
+.mat-aula.green{--course:var(--green)}
+.mat-aula.purple{--course:var(--purple)}
+.mat-aula.yellow{--course:var(--yellow)}
+.mat-aula.teal{--course:var(--teal)}
+.mat-aula b,.mat-aula span{display:block}
+.mat-aula span{margin-top:2px;color:#3d5f86}
+.mat-aula.conflito{border-left-color:#c84233;background:#fff}
+.mat-aula em{display:block;margin-top:3px;color:#a61f17;font-size:11px;font-style:normal;font-weight:800}
+.mat-grade-vazia{position:absolute;inset:auto 16px 16px;margin:0;padding:10px;border-radius:8px;background:#ffffffe6;color:var(--muted);text-align:center}
+.mat-lista-dias{display:none}
+
+/* Rodapé de ações */
+.mat-rodape{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:24px;padding:16px 18px;border:1px solid #c9dbef;border-radius:12px;background:#fff}
+.mat-rodape p{margin:0 auto 0 0;color:var(--muted)}
+.mat-rodape p strong{color:#a61f17}
+.mat-rodape .botao.secundario{margin-right:auto}
+
+/* Etapa 2: revisão */
+.mat-revisao{display:grid;grid-template-columns:minmax(340px,1fr) minmax(460px,1.15fr);gap:28px;align-items:start}
+.mat-resumo{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.mat-resumo li{--course:#1e6595;padding:14px 16px;border:1px solid #c9dbef;border-left:4px solid var(--course);border-radius:11px;background:#fff}
+.mat-resumo li>div b,.mat-resumo li>div small{display:block}
+.mat-resumo li>div b{margin-top:3px;font-size:15px}
+.mat-resumo li>div small{margin-top:3px;color:var(--muted)}
+.mat-resumo dl{display:grid;gap:6px;margin:12px 0 0}
+.mat-resumo dl div{display:grid;grid-template-columns:84px 1fr;gap:8px}
+.mat-resumo dt{color:var(--muted);font-size:13px}
+.mat-resumo dd{margin:0}
+
+/* Etapa 3: confirmação */
+.mat-sucesso{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border:1px solid #9fd5b1;border-left:6px solid var(--green);border-radius:12px;background:#e9f7ee;color:#124f28}
+.mat-sucesso h3{margin:0;font-size:19px}
+.mat-sucesso p{margin:8px 0 0}
+.mat-sucesso-icone{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-size:24px;font-weight:800}
+.mat-protocolo{font-family:'JetBrains Mono';font-size:16px;letter-spacing:.5px}
+.mat-acoes-finais{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 28px}
+.mat-mapa{margin:0;padding:0;list-style:none;border:1px solid #c9dbef;border-radius:12px;background:#fff}
+.mat-mapa li{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid #e6edf5}
+.mat-mapa li:last-child{border:0}
+
+@media(max-width:1180px){
+  .mat-selecao,.mat-revisao{grid-template-columns:1fr}
+  .mat-coluna-grade{position:static}
+}
+
+@media(max-width:800px){
+  .mat-etapas{gap:6px}
+  .mat-etapas li{flex-direction:column;gap:6px;padding:10px 6px;text-align:center}
+  .mat-etapas b{font-size:12px;line-height:1.2}
+  .mat-dica{flex-direction:column;gap:6px}
+  .mat-disciplina-topo{flex-direction:column}
+  .mat-turma{grid-template-columns:28px 1fr}
+  .mat-vagas{grid-column:2}
+  .mat-tabela,.mat-grade-vazia{display:none}
+  .mat-lista-dias{display:block}
+  .mat-lista-dias h3{margin:0 0 6px;font-size:15px}
+  .mat-lista-dias h4{margin:14px 0 6px;color:#3d5f86;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+  .mat-lista-dias ul{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+  .mat-lista-dias li{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:start}
+  .mat-hora{padding-top:6px;font:600 12px 'JetBrains Mono'}
+  .mat-aula{font-size:13px}
+  .mat-vazio{margin:6px 0 0;color:var(--muted)}
+  .mat-rodape{flex-direction:column;align-items:stretch}
+  .mat-rodape p{margin:0}
+  .mat-rodape .botao.secundario{margin:0}
+  .mat-sucesso{flex-direction:column;padding:18px}
+  .mat-acoes-finais{flex-direction:column}
+  .mat-mapa li{grid-template-columns:1fr;gap:3px}
+}
