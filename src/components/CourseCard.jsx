@@ -12,7 +12,7 @@ function textoMargem({ restantes }) {
 
 // Cartão de disciplina do "Meu Semestre Atual" (Cenário 2, MoLIC):
 // Cena 1 = resumo; toque = carrega e expande a Cena 2 (detalhe) na mesma tela; falha = aviso + nova tentativa.
-export default function CourseCard({ curso }) {
+export default function CourseCard({ curso, abrirAoMostrar = false }) {
   const [aberto, setAberto] = useState(false)
   const [estado, setEstado] = useState('ocioso') // ocioso | carregando | erro | pronto
   const tentativas = useRef(0)
@@ -20,6 +20,12 @@ export default function CourseCard({ curso }) {
   const idDetalhe = useId()
 
   useEffect(() => () => clearTimeout(timer.current), [])
+  const cartao = useRef(null)
+  useEffect(() => {
+    if (!abrirAoMostrar) return
+    setAberto(true); carregar()
+    cartao.current?.scrollIntoView({ block: 'start' })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const freq = frequencia(curso)
   const ultima = ultimaNotaLancada(curso)
@@ -38,7 +44,7 @@ export default function CourseCard({ curso }) {
   }
 
   return (
-    <article className={`curso ${curso.cor}`}>
+    <article className={`curso ${curso.cor}`} ref={cartao}>
       <button className="curso-resumo" aria-expanded={aberto} aria-controls={idDetalhe} onClick={alternar}>
         <div className="curso-topo">
           <div><code>{curso.codigo}</code><h3>{curso.nome}</h3></div>

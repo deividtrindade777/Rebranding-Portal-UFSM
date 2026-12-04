@@ -24,6 +24,7 @@ export default function Matricula({ aluno, solicitacao, onRegistrar, onVoltar })
   const [ids, setIds] = useState(solicitacao?.ids ?? []) // ordem de escolha: a última turma escolhida é a "nova" num conflito
   const [dicaAberta, setDicaAberta] = useState(true)
   const [registrando, setRegistrando] = useState(false)
+  const [baixado, setBaixado] = useState(false)
   const titulo = useRef(null)
   const primeiraEtapa = useRef(true)
   const timer = useRef(null)
@@ -208,7 +209,8 @@ export default function Matricula({ aluno, solicitacao, onRegistrar, onVoltar })
           </div>
 
           <div className="mat-acoes-finais">
-            <button className="botao" onClick={() => baixarComprovante(aluno, turmas, creditos, solicitacao)}><Icone nome="baixar" tamanho={18} /> Baixar comprovante</button>
+            <button className="botao" onClick={() => { baixarComprovante(aluno, turmas, creditos, solicitacao); setBaixado(true) }}><Icone nome="baixar" tamanho={18} /> Baixar comprovante</button>
+            {baixado && <span className="mat-baixado" role="status"><Icone nome="check" tamanho={16} /> Comprovante salvo na pasta de downloads</span>}
             <button className="botao secundario" onClick={onVoltar}>Voltar ao início</button>
             <button className="link" onClick={() => setEtapa(1)}>Alterar solicitação</button>
           </div>

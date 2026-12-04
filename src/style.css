@@ -422,3 +422,33 @@ button.ag-chip:hover{filter:brightness(.97)}
   .ag-aula:has(strong) b{padding-right:0}
 }
 .ag-sem-aulas span{padding:8px 14px;border-radius:20px;background:#fff;box-shadow:var(--sombra);font-weight:600}
+
+/* Serviços */
+.sv-busca{display:flex;align-items:center;gap:10px;max-width:640px;padding:0 16px;border:1px solid var(--card-borda);border-radius:14px;background:#fff;box-shadow:var(--sombra);color:var(--muted)}
+.sv-busca:focus-within{border-color:var(--link);box-shadow:0 0 0 3px #76b9ee66}
+.sv-busca input{flex:1;min-height:50px;border:0;background:none;color:var(--ink);font-size:15px;outline:0}
+.sv-contagem{min-height:20px;margin:10px 0 14px;color:var(--muted);font-size:13px}
+.sv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.sv-categoria{padding:18px 18px 10px;border:1px solid var(--card-borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
+.sv-cab{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.sv-icone{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#edf3fa;color:var(--navy)}
+.sv-cab h3{margin:2px 0 0;font-size:16px}
+.sv-cab p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.sv-categoria ul{margin:0;padding:0;list-style:none}
+.sv-categoria li+li{border-top:1px solid #edf2f7}
+.sv-categoria li button{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px;border-radius:8px;color:var(--ink);font-weight:600;text-align:left}
+.sv-categoria li button:hover{background:#f4f7fb;color:var(--link)}
+.sv-categoria li button .icone{color:var(--muted)}
+.sv-aviso{margin:0 6px 10px;padding:9px 12px;border-radius:10px;background:#f1f7fd;color:#2c4f75;font-size:13px}
+@media(max-width:800px){.sv-grade{grid-template-columns:1fr}}
+
+.ag-nota{color:var(--ink)!important}
+.ag-lista-aula{display:flex;flex-direction:column;gap:8px}
+.ag-lista .ag-detalhe{margin-top:0}
+@media(max-width:800px){
+  .ag-detalhe{position:relative;padding-right:46px}
+  .ag-detalhe-cor{display:none}
+  .ag-fechar{position:absolute;top:8px;right:8px}
+  .ag-detalhe .botao{width:100%}
+}
+.ag-dica{color:var(--link);font-weight:600}

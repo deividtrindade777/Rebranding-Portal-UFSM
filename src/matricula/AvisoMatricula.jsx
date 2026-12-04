@@ -13,7 +13,7 @@ export default function AvisoMatricula({ solicitacao, onRealizarMatricula }) {
           <h2 id="aviso-matricula-titulo"><Icone nome="check" tamanho={18} /> Solicitação de matrícula enviada</h2>
           <p>Protocolo {solicitacao.protocolo} · você pode alterar até {periodoMatricula.ate}.</p>
         </div>
-        <button className="botao secundario" onClick={onRealizarMatricula}>Ver comprovante</button>
+        <button className="botao secundario" onClick={onRealizarMatricula}>Ver comprovante e salas</button>
       </section>
     )
   }

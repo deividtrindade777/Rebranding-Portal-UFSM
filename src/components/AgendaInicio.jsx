@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Icone from './Icone.jsx'
 import Calendario from './Calendario.jsx'
 import PersonalizarCalendario, { PADRAO, carregarPreferencias, salvarPreferencias } from './PersonalizarCalendario.jsx'
-import { frequencia } from '../data/academico.js'
+import { formatarNota, frequencia, ultimaNotaLancada } from '../data/academico.js'
 import { hoje } from '../data/personas.js'
 import { FIM_DAS_AULAS, deIso, eventosDoAluno, iso } from '../data/calendario.js'
 
@@ -29,10 +29,13 @@ export default function AgendaInicio({ aluno, onNavegar }) {
   const [domingo, setDomingo] = useState(() => domingoDa(deIso(hoje.iso)))
   const [selecionada, setSelecionada] = useState(null)
   const botaoPersonalizar = useRef(null)
+  const painelDetalhe = useRef(null)
   const eventos = useMemo(() => eventosDoAluno(aluno), [aluno])
 
   useEffect(() => { salvarPreferencias(prefs) }, [prefs])
   useEffect(() => { setSelecionada(null) }, [domingo, prefs.visualizacao])
+  // no celular o resumo pode abrir fora da tela: rola até ele
+  useEffect(() => { if (selecionada) painelDetalhe.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [selecionada])
 
   const dias = DIAS_VISIVEIS[prefs.dias].map(n => somaDias(domingo, n))
   const primeiro = somaDias(domingo, 0), ultimo = somaDias(domingo, 6)
@@ -90,16 +93,18 @@ export default function AgendaInicio({ aluno, onNavegar }) {
   const detalhe = selecionada && (() => {
     const c = curso(selecionada.aula.codigo)
     const f = frequencia(c)
+    const ultima = ultimaNotaLancada(c)
     return (
-      <div className="ag-detalhe" aria-live="polite">
+      <div className="ag-detalhe" aria-live="polite" ref={painelDetalhe}>
         <span className={`ag-detalhe-cor ${c.cor}`} aria-hidden="true" />
         <div>
           <b>{c.nome}</b>
           <span>{SEMANA[selecionada.d.getDay()]}, {selecionada.aula.inicio}–{selecionada.aula.fim} · {selecionada.aula.tipo}</span>
           <span><Icone nome="local" tamanho={14} /> {selecionada.aula.sala} · {c.professor}</span>
-          <span className={`ag-faltas ${f.estado}`}>{c.faltas} faltas de {f.permitidas} permitidas · frequência {f.percentual}%</span>
+          <span className={`ag-faltas ${f.estado}`}>{c.faltas} faltas de {f.permitidas} permitidas · {f.restantes >= 0 ? `você ainda pode ter ${f.restantes}` : `limite ultrapassado em ${-f.restantes}`} · frequência {f.percentual}%</span>
+          <span className="ag-nota">{ultima ? <>Última nota lançada: <b>{ultima.nome} — {formatarNota(ultima.nota)}</b></> : 'Nenhuma nota lançada ainda'}</span>
         </div>
-        <button className="botao secundario" onClick={() => onNavegar('notas')}>Ver notas e faltas</button>
+        <button className="botao secundario" onClick={() => onNavegar('notas', { disciplina: c.codigo })}>Ver todas as notas e faltas</button>
         <button className="ag-fechar" aria-label="Fechar detalhes" onClick={() => setSelecionada(null)}><Icone nome="fechar" tamanho={18} /></button>
       </div>
     )
@@ -110,7 +115,7 @@ export default function AgendaInicio({ aluno, onNavegar }) {
       <div className="ag-topo">
         <div>
           <h2 id="agenda-titulo">{prefs.visualizacao === 'mes' ? 'Meu calendário' : 'Minha semana'}</h2>
-          {prefs.visualizacao !== 'mes' && <p>{intervalo}</p>}
+          {prefs.visualizacao !== 'mes' && <p>{intervalo} · <span className="ag-dica">toque numa aula para ver faltas e notas</span></p>}
         </div>
         <div className="ag-acoes">
           {prefs.visualizacao !== 'mes' && (
@@ -182,7 +187,12 @@ export default function AgendaInicio({ aluno, onNavegar }) {
                 <div className="ag-lista-data"><span>{CURTO[d.getDay()]}</span><b>{d.getDate()}</b></div>
                 <div className="ag-lista-itens">
                   {evs.map(e => <Chip e={e} key={e.nome} />)}
-                  {aulas.map(a => <Bloco key={a.inicio} aula={a} d={d} />)}
+                  {aulas.map(a => (
+                    <div key={a.inicio} className="ag-lista-aula">
+                      <Bloco aula={a} d={d} />
+                      {selecionada?.id === `${id}-${a.inicio}` && detalhe}
+                    </div>
+                  ))}
                   {aulas.length === 0 && evs.length === 0 && <p className="ag-vazio">Sem aulas</p>}
                 </div>
               </li>
@@ -191,7 +201,7 @@ export default function AgendaInicio({ aluno, onNavegar }) {
         </ol>
       )}
 
-      {detalhe}
+      {prefs.visualizacao === 'semana' && detalhe}
 
       {painelAberto && (
         <PersonalizarCalendario

@@ -6,6 +6,7 @@ import Inicio from './screens/Inicio.jsx'
 import NotasFrequencia from './screens/NotasFrequencia.jsx'
 import Horarios from './screens/Horarios.jsx'
 import Documentos from './screens/Documentos.jsx'
+import Servicos from './screens/Servicos.jsx'
 import Matricula from './matricula/Matricula.jsx'
 import { periodoMatricula, personaDaUrl } from './data/personas.js'
 import { telas } from './navegacao.js'
@@ -19,7 +20,9 @@ export default function App() {
   const conteudo = useRef(null)
   const primeiraRenderizacao = useRef(true)
 
-  const navegar = id => { setTela(id); window.scrollTo(0, 0) }
+  // `extra.disciplina` abre direto o detalhe dessa disciplina em Notas e Frequência (achado do percurso cognitivo)
+  const [disciplinaAberta, setDisciplinaAberta] = useState(null)
+  const navegar = (id, extra) => { setTela(id); setDisciplinaAberta(extra?.disciplina ?? null); window.scrollTo(0, 0) }
 
   // Ao trocar de tela, leva o foco ao conteúdo e atualiza o título da aba (leitores de tela anunciam a mudança).
   useEffect(() => {
@@ -37,10 +40,11 @@ export default function App() {
 
   const telasDoApp = {
     inicio: <Inicio aluno={aluno} onNavegar={navegar} solicitacao={solicitacao} />,
-    notas: <NotasFrequencia aluno={aluno} />,
+    notas: <NotasFrequencia aluno={aluno} abrir={disciplinaAberta} />,
     horarios: <Horarios aluno={aluno} />,
     matricula: <Matricula aluno={aluno} solicitacao={solicitacao} onRegistrar={setSolicitacao} onVoltar={() => navegar('inicio')} />,
     documentos: <Documentos />,
+    servicos: <Servicos onNavegar={navegar} />,
   }
 
   return (
