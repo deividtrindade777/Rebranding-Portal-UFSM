@@ -28,7 +28,7 @@ export default function App() {
   useEffect(() => {
     document.title = `${telas.find(t => t.id === tela).rotulo} | Portal Acadêmico UFSM`
     if (primeiraRenderizacao.current) { primeiraRenderizacao.current = false; return }
-    conteudo.current?.focus()
+    conteudo.current?.focus({ preventScroll: true })
   }, [tela])
 
   const notificacoes = [

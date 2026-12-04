@@ -25,9 +25,8 @@ const CATEGORIAS = [
     ],
   },
   {
-    id: 'estagios', titulo: 'Estágios', icone: 'estagio', descricao: 'Vagas, termo de compromisso e relatórios de estágio.',
+    id: 'estagios', titulo: 'Estágios', icone: 'estagio', descricao: 'Termo de compromisso e relatórios de estágio.',
     itens: [
-      { nome: 'Vagas de estágio', chaves: 'oportunidades emprego' },
       { nome: 'Termo de compromisso', chaves: 'contrato tce' },
       { nome: 'Enviar relatório de estágio', chaves: 'entrega' },
     ],
