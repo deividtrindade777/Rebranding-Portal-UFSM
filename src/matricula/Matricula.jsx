@@ -42,6 +42,15 @@ export default function Matricula({ aluno, solicitacao, onRegistrar, onVoltar })
   const idsEmConflito = [...new Set(conflitos.flatMap(c => [c.nova.id, ...c.outras.map(o => o.id)]))]
   const creditos = turmas.reduce((soma, t) => soma + t.disciplina.creditos, 0)
 
+  // Achado da avaliação heurística (visibilidade do estado): no celular o alerta ficava abaixo da lista,
+  // fora da tela. Quando surge um conflito novo, a página rola até ele.
+  const areaAlertas = useRef(null)
+  const qtdConflitos = useRef(0)
+  useEffect(() => {
+    if (conflitos.length > qtdConflitos.current) areaAlertas.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    qtdConflitos.current = conflitos.length
+  }, [conflitos.length])
+
   function alternarTurma(turma) {
     setIds(atual => {
       if (atual.includes(turma.id)) return atual.filter(id => id !== turma.id)
@@ -131,9 +140,9 @@ export default function Matricula({ aluno, solicitacao, onRegistrar, onVoltar })
             </section>
 
             <div className="mat-coluna-grade">
-              {conflitos.map(c => (
+              <div ref={areaAlertas} className="mat-alertas">{conflitos.map(c => (
                 <AlertaConflito key={c.nova.id} conflito={c} onTrocar={trocarTurma} onRemover={remover} />
-              ))}
+              ))}</div>
               <GradeSemanal turmas={turmas} idsEmConflito={idsEmConflito} />
             </div>
           </div>

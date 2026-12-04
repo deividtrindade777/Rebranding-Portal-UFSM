@@ -136,6 +136,6 @@ export function personaDaUrl() {
 }
 
 // Data simulada do protótipo, para que "Hoje" tenha sempre aulas, em qualquer dia do teste.
-export const hoje = { diaDaSemana: 'Segunda-feira', dataPorExtenso: 'Segunda-feira, 7 de dezembro de 2026' }
+export const hoje = { iso: '2026-12-07', diaDaSemana: 'Segunda-feira', dataPorExtenso: 'Segunda-feira, 7 de dezembro de 2026' }
 export const semestreAtual = '2026/2'
 export const periodoMatricula = { aberto: true, ate: '12/12/2026', semestre: '2027/1' }

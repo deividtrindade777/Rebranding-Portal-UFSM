@@ -19,14 +19,16 @@
 .mat-orientacao{margin:-6px 0 18px;color:var(--muted)}
 
 /* Dica contextual (Req 07) */
-.mat-dica{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;padding:14px 18px;border:1px solid #bcd6ef;border-left:5px solid var(--link);border-radius:10px;background:#f1f7fd}
+.mat-dica{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;padding:14px 18px;border:1px solid #bcd6ef;border-radius:12px;background:#f1f7fd}
 .mat-dica p{margin:4px 0 0;max-width:820px;color:#2c4f75;line-height:1.5}
 
 /* Etapa 1: seleção */
 .mat-selecao{display:grid;grid-template-columns:minmax(340px,1fr) minmax(460px,1.15fr);gap:28px;align-items:start}
 .mat-coluna-grade{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
 .mat-disciplinas{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
-.mat-disciplina{--course:#1e6595;padding:16px 16px 12px;border:1px solid #c9dbef;border-left:4px solid var(--course);border-radius:11px;background:#fff}
+.mat-disciplina{--course:#1e6595;padding:16px 16px 12px;border:1px solid var(--card-borda);border-radius:14px;background:#fff}
+.mat-disciplina code,.mat-resumo code{display:inline-flex;align-items:center;gap:7px}
+.mat-disciplina code:before,.mat-resumo code:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--course)}
 .mat-disciplina.green,.mat-resumo li.green{--course:var(--green)}
 .mat-disciplina.purple,.mat-resumo li.purple{--course:var(--purple)}
 .mat-disciplina.yellow,.mat-resumo li.yellow{--course:var(--yellow)}
@@ -50,7 +52,9 @@
 .mat-vagas{color:var(--muted);font-size:12px;white-space:nowrap}
 
 /* Alerta de conflito (Processamento 1) */
-.mat-alerta{padding:14px 16px;border:1px solid #f1c2bd;border-left:5px solid #c84233;border-radius:10px;background:#fff4f2;color:#6f1610}
+.mat-alertas{display:flex;flex-direction:column;gap:14px;scroll-margin:80px}
+.mat-alertas:empty{display:none}
+.mat-alerta{padding:14px 16px;border:1px solid #f1c2bd;border-radius:12px;background:#fff4f2;color:#6f1610}
 .mat-alerta>b{display:inline-flex;align-items:center;gap:6px;font-size:15px}
 .mat-alerta p{margin:6px 0 0;line-height:1.5}
 .mat-alerta-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -65,15 +69,15 @@
 .mat-tabela tbody th small{display:block;margin-top:3px;color:var(--muted)}
 .mat-tabela td{height:78px;padding:3px;border-radius:7px;background:#f4f7fb;vertical-align:top}
 .mat-tabela td.choque{background:repeating-linear-gradient(135deg,#fde8e6 0 8px,#fff4f2 8px 16px);box-shadow:inset 0 0 0 2px #c84233}
-.mat-aula{--course:#1e6595;min-width:0;overflow-wrap:anywhere;hyphens:auto;padding:6px 7px;border-left:3px solid var(--course);border-radius:5px;background:#fff;font-size:11.5px;line-height:1.3;box-shadow:0 1px 2px #0f346018}
+.mat-aula{--course:#1e6595;min-width:0;overflow-wrap:anywhere;hyphens:auto;padding:6px 7px;border:1px solid color-mix(in srgb,var(--course) 30%,transparent);border-radius:7px;background:var(--fundo,#eaf3fb);font-size:11.5px;line-height:1.3}
 .mat-aula+.mat-aula{margin-top:3px}
-.mat-aula.green{--course:var(--green)}
-.mat-aula.purple{--course:var(--purple)}
-.mat-aula.yellow{--course:var(--yellow)}
-.mat-aula.teal{--course:var(--teal)}
+.mat-aula.green{--course:var(--green);--fundo:#e8f5ec}
+.mat-aula.purple{--course:var(--purple);--fundo:#f3ecf8}
+.mat-aula.yellow{--course:var(--yellow);--fundo:#fbf4dc}
+.mat-aula.teal{--course:var(--teal);--fundo:#e3f4f2}
 .mat-aula b,.mat-aula span{display:block}
 .mat-aula span{margin-top:2px;color:#3d5f86}
-.mat-aula.conflito{border-left-color:#c84233;background:#fff}
+.mat-aula.conflito{border:1.5px dashed #c84233;background:#fff}
 .mat-aula em{display:block;margin-top:3px;color:#a61f17;font-size:11px;font-style:normal;font-weight:800}
 .mat-grade-vazia{position:absolute;inset:auto 16px 16px;margin:0;padding:10px;border-radius:8px;background:#ffffffe6;color:var(--muted);text-align:center}
 .mat-lista-dias{display:none}
@@ -87,7 +91,7 @@
 /* Etapa 2: revisão */
 .mat-revisao{display:grid;grid-template-columns:minmax(340px,1fr) minmax(460px,1.15fr);gap:28px;align-items:start}
 .mat-resumo{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
-.mat-resumo li{--course:#1e6595;padding:14px 16px;border:1px solid #c9dbef;border-left:4px solid var(--course);border-radius:11px;background:#fff}
+.mat-resumo li{--course:#1e6595;padding:14px 16px;border:1px solid var(--card-borda);border-radius:14px;background:#fff}
 .mat-resumo li>div b,.mat-resumo li>div small{display:block}
 .mat-resumo li>div b{margin-top:3px;font-size:15px}
 .mat-resumo li>div small{margin-top:3px;color:var(--muted)}
@@ -97,7 +101,7 @@
 .mat-resumo dd{margin:0}
 
 /* Etapa 3: confirmação */
-.mat-sucesso{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border:1px solid #9fd5b1;border-left:6px solid var(--green);border-radius:12px;background:#e9f7ee;color:#124f28}
+.mat-sucesso{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;border:1px solid #9fd5b1;border-radius:14px;background:#e9f7ee;color:#124f28}
 .mat-sucesso h3{margin:0;font-size:19px}
 .mat-sucesso p{margin:8px 0 0}
 .mat-sucesso-icone{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-size:24px;font-weight:800}
