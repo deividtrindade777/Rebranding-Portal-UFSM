@@ -452,3 +452,4 @@ button.ag-chip:hover{filter:brightness(.97)}
   .ag-detalhe .botao{width:100%}
 }
 .ag-dica{color:var(--link);font-weight:600}
+.sem-aula{margin:0;padding:22px 20px;border:1px dashed var(--card-borda);border-radius:var(--raio);background:#fbfcfe;color:var(--muted);text-align:center}
