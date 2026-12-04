@@ -30,6 +30,15 @@ npm run dev
 
 Abra o endereço mostrado no terminal, normalmente `http://localhost:5173`.
 
+### Personas
+
+O protótipo usa os dados fictícios das personas do relatório (`src/data/personas.js`):
+
+- `http://localhost:5173/` — Ana Souza (Cenário 1, matrícula na web)
+- `http://localhost:5173/?persona=rafael` — Rafael Martins (Cenário 2, notas e frequência no celular)
+
+Para ver a versão de celular, use uma largura de até 800px (por exemplo, o modo de dispositivo do navegador).
+
 ### Windows PowerShell: erro de execução de scripts
 
 Se o PowerShell bloquear o comando `npm`, use:
