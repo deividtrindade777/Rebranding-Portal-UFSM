@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Icone from './Icone.jsx'
 import brasao from '../assets/brasao-ufsm.png'
-import { hoje } from '../data/personas.js'
+import { hoje, personas } from '../data/personas.js'
+import MenuPerfil from './MenuPerfil.jsx'
 
 export default function Header({ aluno, notificacoes = [], onNavegar }) {
   const [aberto, setAberto] = useState(false)
@@ -61,10 +62,7 @@ export default function Header({ aluno, notificacoes = [], onNavegar }) {
             </div>
           )}
         </div>
-        <div className="profile">
-          <div><b>{aluno.nome}</b><span>{aluno.curso} · {aluno.semestreDoCurso}</span></div>
-          <div className="avatar" aria-hidden="true">{aluno.iniciais}</div>
-        </div>
+        <MenuPerfil aluno={aluno} outra={aluno.id === 'ana' ? personas.rafael : personas.ana} onNavegar={onNavegar} />
       </div>
     </header>
   )

@@ -51,7 +51,8 @@ main{width:calc(100% - 248px);margin-left:248px}
 .sidebar-is-collapsed main{width:calc(100% - 76px);margin-left:76px}
 
 /* Barra superior */
-.topbar{height:80px;padding:0 32px 0 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#ffffffe6;border-bottom:1px solid var(--card-borda);backdrop-filter:blur(8px)}
+/* cabeçalho acima do conteúdo: o desfoque cria uma camada própria, e os menus do sino e do perfil precisam ficar por cima */
+.topbar{position:relative;z-index:15;height:80px;padding:0 32px 0 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#ffffffe6;border-bottom:1px solid var(--card-borda);backdrop-filter:blur(8px)}
 .topbar-brand{display:none;align-items:center;gap:10px}
 .topbar-brand .brand-mark{width:38px;height:38px;padding:3px;border:1px solid var(--line)}
 .topbar-brand strong{font:22px 'DM Serif Display';color:var(--navy)}
@@ -70,7 +71,10 @@ main{width:calc(100% - 248px);margin-left:248px}
 .notifications li+li{border-top:1px solid #e6edf5}
 .notifications li b,.notifications li span{display:block}
 .notifications li span{margin-top:3px;color:var(--muted);font-size:13px}
-.profile{display:flex;align-items:center;gap:12px;padding-left:19px;border-left:1px solid var(--line);text-align:right}
+.perfil-wrap{position:relative;padding-left:12px;border-left:1px solid var(--line)}
+.profile{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 10px;border-radius:12px;text-align:right}
+.profile:hover,.profile[aria-expanded="true"]{background:#f1f5fa}
+.profile-seta{color:var(--muted)}
 .profile b,.profile span{display:block}
 .profile span{margin-top:4px;color:var(--muted);font-size:12px}
 .avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#103d70;color:#fff;font-weight:800}
@@ -184,7 +188,7 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
 .bottom-nav{display:none}
 
 @media(max-width:1180px){
-  .profile>div:first-child{display:none}
+  .profile-texto{display:none}
 }
 
 @media(max-width:800px){
@@ -192,7 +196,12 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
   main,.sidebar-is-collapsed main{width:100%;margin-left:0}
   .topbar{height:64px;padding:0 16px}
   .topbar-brand{display:flex}
-  .welcome,.profile{display:none}
+  .welcome{display:none}
+  .perfil-wrap{padding-left:4px;border-left:0}
+  .profile{padding:2px}
+  .profile .avatar{width:40px;height:40px}
+  .profile-seta{display:none}
+  .head-actions{gap:8px}
   .notifications{position:fixed;top:64px;left:12px;right:12px;width:auto}
   .page{padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
   .cursos{grid-template-columns:1fr}
@@ -453,3 +462,22 @@ button.ag-chip:hover{filter:brightness(.97)}
 }
 .ag-dica{color:var(--link);font-weight:600}
 .sem-aula{margin:0;padding:22px 20px;border:1px dashed var(--card-borda);border-radius:var(--raio);background:#fbfcfe;color:var(--muted);text-align:center}
+
+/* Menu do perfil */
+.menu-perfil{position:absolute;top:calc(100% + 8px);right:0;z-index:12;width:300px;padding:8px;border:1px solid var(--card-borda);border-radius:14px;background:#fff;box-shadow:0 12px 32px #0f346026}
+.mp-cab{display:flex;gap:12px;align-items:center;padding:10px 10px 12px;margin-bottom:4px;border-bottom:1px solid #e6edf5}
+.mp-cab b,.mp-cab span{display:block}
+.mp-cab span{margin-top:2px;color:var(--muted);font-size:13px}
+.menu-perfil [role="menuitem"]{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:0 10px;border-radius:9px;color:var(--ink);font-weight:600;text-align:left}
+.menu-perfil [role="menuitem"] .icone{color:var(--muted)}
+.menu-perfil [role="menuitem"]:hover,.menu-perfil [role="menuitem"]:focus-visible{background:#f1f5fa;outline-offset:-2px}
+.mp-sep{height:1px;margin:6px 4px;background:#e6edf5}
+.mp-rotulo{margin:6px 10px 2px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.menu-perfil .mp-sair,.menu-perfil .mp-sair .icone{color:#a61f17}
+.saiu{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:var(--bg)}
+.saiu>div{max-width:420px;padding:32px;border:1px solid var(--card-borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra);text-align:center}
+.saiu .icone{margin:0 auto 8px;color:var(--green)}
+.saiu h2{margin:0 0 8px;font-size:20px}
+.saiu p{margin:0 0 18px;color:var(--muted)}
+.saiu small{display:block;margin-top:14px;color:var(--muted)}
+@media(max-width:800px){.menu-perfil{position:fixed;top:64px;left:12px;right:12px;width:auto}}
