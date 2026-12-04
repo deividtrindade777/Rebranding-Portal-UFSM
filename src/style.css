@@ -182,18 +182,6 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
 .documento-acao .carregando{padding:0}
 .sucesso{color:#14612f;font-weight:700}
 
-/* Restaurante Universitário (informativo) */
-.ru-card{position:relative;overflow:hidden;padding:24px;border-radius:12px;background:var(--navy);color:#eff6ff;box-shadow:0 12px 25px #0f346026}
-.ru-card:after{position:absolute;right:-90px;bottom:-100px;width:250px;height:250px;border:1px solid #45678e;border-radius:50%;content:""}
-.ru-heading{display:flex;justify-content:space-between;color:#a9c6e3;font-size:11px;letter-spacing:.7px}
-.ru-heading b{color:#bcd4eb}
-.ru-card>p{margin:22px 0 4px;color:#bcd4eb}
-.balance{color:#fff;font:36px 'DM Serif Display'}
-.ru-card>small{display:block;margin-top:6px;color:#bcd4eb}
-.menu{position:relative;z-index:1;margin-top:21px;padding-top:17px;border-top:1px solid #31567e}
-.menu span{color:#a9c6e3;font-size:11px;letter-spacing:.8px}
-.menu p{margin:7px 0 0;color:#e0ecf8;font-size:13px;line-height:1.45}
-
 /* Barra inferior (celular) */
 .bottom-nav{display:none}
 
