@@ -4,8 +4,7 @@ import Header from './components/Header.jsx'
 import BottomNav from './components/BottomNav.jsx'
 import Inicio from './screens/Inicio.jsx'
 import NotasFrequencia from './screens/NotasFrequencia.jsx'
-import Horarios from './screens/Horarios.jsx'
-import Documentos from './screens/Documentos.jsx'
+import MeuCadastro from './screens/MeuCadastro.jsx'
 import Servicos from './screens/Servicos.jsx'
 import Matricula from './matricula/Matricula.jsx'
 import { periodoMatricula, personaDaUrl } from './data/personas.js'
@@ -41,9 +40,8 @@ export default function App() {
   const telasDoApp = {
     inicio: <Inicio aluno={aluno} onNavegar={navegar} solicitacao={solicitacao} />,
     notas: <NotasFrequencia aluno={aluno} abrir={disciplinaAberta} />,
-    horarios: <Horarios aluno={aluno} />,
     matricula: <Matricula aluno={aluno} solicitacao={solicitacao} onRegistrar={setSolicitacao} onVoltar={() => navegar('inicio')} />,
-    documentos: <Documentos />,
+    cadastro: <MeuCadastro aluno={aluno} />,
     servicos: <Servicos onNavegar={navegar} />,
   }
 

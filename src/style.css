@@ -212,7 +212,7 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
   .documento{flex-direction:column;align-items:stretch}
   .documento-acao{justify-content:space-between}
 
-  .bottom-nav{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);padding:0 4px env(safe-area-inset-bottom);border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 16px #0f34601a}
+  .bottom-nav{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px env(safe-area-inset-bottom);border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 16px #0f34601a}
   .bottom-nav button{position:relative;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#4f6f95}
   .bottom-nav b{font-size:11.5px;font-weight:600;line-height:1.15;text-align:center}
   .bottom-nav button.active{color:var(--navy)}
@@ -481,3 +481,24 @@ button.ag-chip:hover{filter:brightness(.97)}
 .saiu p{margin:0 0 18px;color:var(--muted)}
 .saiu small{display:block;margin-top:14px;color:var(--muted)}
 @media(max-width:800px){.menu-perfil{position:fixed;top:64px;left:12px;right:12px;width:auto}}
+
+/* Serviços: documentos em PDF */
+.sv-pdf{display:inline-flex;align-items:center;gap:6px;color:var(--link);font-size:13px;font-weight:700;white-space:nowrap}
+.sv-pdf .spinner{width:14px;height:14px;border-width:2px}
+/* Meu cadastro */
+.cad-topo{display:flex;align-items:center;gap:16px;max-width:900px;margin-bottom:18px;padding:20px;border:1px solid var(--card-borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
+.cad-avatar{width:64px;height:64px;font-size:22px}
+.cad-topo b,.cad-topo span{display:block}
+.cad-topo b{font-size:18px}
+.cad-topo span{margin-top:3px;color:var(--muted)}
+.cad-topo .cad-situacao{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 10px;border-radius:12px;background:#e7f6ec;color:#14612f;font-size:13px;font-weight:700}
+.cad-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:900px;align-items:start}
+.cad-bloco{padding:18px 20px;border:1px solid var(--card-borda);border-radius:var(--raio);background:#fff;box-shadow:var(--sombra)}
+.cad-bloco h3{margin:0 0 6px;font-size:16px}
+.cad-bloco dl{margin:0 0 14px}
+.cad-campo{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf2f7}
+.cad-campo:last-child{border:0}
+.cad-campo dt{color:var(--muted)}
+.cad-campo dd{margin:0;font-weight:700;text-align:right}
+.cad-bloco .sv-aviso{margin:12px 0 0}
+@media(max-width:800px){.cad-campo{flex-direction:column;gap:2px}.cad-campo dd{text-align:left}}

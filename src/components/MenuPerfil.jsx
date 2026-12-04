@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import Icone from './Icone.jsx'
 
 // Menu do perfil: abre ao clicar no nome/avatar do cabeçalho.
-// Mostra os dados do aluno, atalhos de cadastro e documentos, a troca de persona (só para demonstrar o protótipo) e Sair.
+// Mostra os dados do aluno, atalhos de cadastro e serviços, a troca de persona (só para demonstrar o protótipo) e Sair.
 export default function MenuPerfil({ aluno, outra, onNavegar }) {
   const [aberto, setAberto] = useState(false)
   const [saiu, setSaiu] = useState(false)
@@ -73,8 +73,8 @@ export default function MenuPerfil({ aluno, outra, onNavegar }) {
             <div className="avatar" aria-hidden="true">{aluno.iniciais}</div>
             <div><b>{aluno.nome}</b><span>{aluno.curso}</span><span>{aluno.semestreDoCurso} · Matrícula {aluno.matricula}</span></div>
           </div>
-          <button role="menuitem" onClick={() => ir('servicos')}><Icone nome="cadastro" tamanho={18} />Meu cadastro</button>
-          <button role="menuitem" onClick={() => ir('documentos')}><Icone nome="documentos" tamanho={18} />Meus documentos</button>
+          <button role="menuitem" onClick={() => ir('cadastro')}><Icone nome="cadastro" tamanho={18} />Meu cadastro</button>
+          <button role="menuitem" onClick={() => ir('servicos')}><Icone nome="servicos" tamanho={18} />Documentos e serviços</button>
           <div className="mp-sep" role="separator" />
           <p className="mp-rotulo" role="presentation">Demonstração do protótipo</p>
           <button role="menuitem" onClick={() => { window.location.search = `?persona=${outra.id}` }}>

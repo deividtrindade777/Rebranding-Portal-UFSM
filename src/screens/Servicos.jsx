@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icone from '../components/Icone.jsx'
 
 // Serviços: reúne, em categorias com nomes claros, o que no portal atual fica espalhado em barras horizontais
@@ -7,12 +7,13 @@ import Icone from '../components/Icone.jsx'
 // Estágios, assistência e solicitações são sistemas à parte da UFSM; aqui os itens apenas simulam o acesso.
 const CATEGORIAS = [
   {
-    id: 'documentos', titulo: 'Documentos', icone: 'documentos', descricao: 'Histórico, declarações e atestados em PDF.',
+    id: 'documentos', titulo: 'Documentos', icone: 'documentos', descricao: 'Gere histórico, declarações e atestados em PDF.',
     itens: [
-      { nome: 'Histórico Escolar', destino: 'documentos' },
-      { nome: 'Declaração de Estudante Regular', destino: 'documentos' },
-      { nome: 'Atestado de Frequência', destino: 'documentos' },
-      { nome: 'Todos os documentos', destino: 'documentos' },
+      { nome: 'Histórico Escolar', pdf: true, chaves: 'notas disciplinas cursadas' },
+      { nome: 'Declaração de Estudante Regular', pdf: true, chaves: 'vínculo comprovante' },
+      { nome: 'Atestado de Frequência', pdf: true },
+      { nome: 'Comprovante de Matrícula', pdf: true },
+      { nome: 'Programas das Disciplinas Vencidas', pdf: true, chaves: 'ementa' },
     ],
   },
   {
@@ -42,9 +43,8 @@ const CATEGORIAS = [
   {
     id: 'cadastro', titulo: 'Meu Cadastro', icone: 'cadastro', descricao: 'Dados pessoais, endereço e contato.',
     itens: [
-      { nome: 'Dados pessoais', chaves: 'nome cpf' },
-      { nome: 'Endereço e telefone', chaves: 'contato celular' },
-      { nome: 'E-mail de contato', chaves: 'email' },
+      { nome: 'Ver meu cadastro', destino: 'cadastro', chaves: 'dados pessoais nome matrícula' },
+      { nome: 'Atualizar contato', destino: 'cadastro', chaves: 'endereço telefone celular email' },
     ],
   },
   {
@@ -63,6 +63,9 @@ const normalizar = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 export default function Servicos({ onNavegar }) {
   const [busca, setBusca] = useState('')
   const [aberto, setAberto] = useState(null)
+  const [pdfs, setPdfs] = useState({}) // nome do documento → 'gerando' | 'pronto'
+  const timers = useRef([])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
   const termo = normalizar(busca.trim())
 
   const categorias = CATEGORIAS.map(c => ({
@@ -75,6 +78,11 @@ export default function Servicos({ onNavegar }) {
 
   const abrir = (c, i) => {
     if (i.destino) return onNavegar(i.destino)
+    if (i.pdf) {
+      setPdfs(p => ({ ...p, [i.nome]: 'gerando' }))
+      timers.current.push(setTimeout(() => setPdfs(p => ({ ...p, [i.nome]: 'pronto' })), 900))
+      return
+    }
     setAberto(`${c.id}:${i.nome}`)
   }
 
@@ -106,10 +114,13 @@ export default function Servicos({ onNavegar }) {
                 const id = `${c.id}:${i.nome}`
                 return (
                   <li key={i.nome}>
-                    <button onClick={() => abrir(c, i)} aria-expanded={i.destino ? undefined : aberto === id}>
+                    <button onClick={() => abrir(c, i)} aria-expanded={i.destino || i.pdf ? undefined : aberto === id} aria-describedby={i.pdf ? `pdf-${id}` : undefined}>
                       <span>{i.nome}</span>
-                      <Icone nome={i.destino ? 'direita' : 'externo'} tamanho={16} />
+                      {i.pdf
+                        ? <span className="sv-pdf">{pdfs[i.nome] === 'gerando' ? <><span className="spinner" aria-hidden="true" />Gerando…</> : pdfs[i.nome] === 'pronto' ? <><Icone nome="check" tamanho={16} />PDF gerado</> : <><Icone nome="baixar" tamanho={16} />PDF</>}</span>
+                        : <Icone nome={i.destino ? 'direita' : 'externo'} tamanho={16} />}
                     </button>
+                    {i.pdf && <span id={`pdf-${id}`} className="oculto" aria-live="polite">{pdfs[i.nome] === 'pronto' ? 'PDF gerado (simulação)' : pdfs[i.nome] === 'gerando' ? 'Gerando PDF' : ''}</span>}
                     {aberto === id && (
                       <p className="sv-aviso" role="status">
                         No portal real, este item abre o sistema de {c.titulo.toLowerCase()} da UFSM. No protótipo, o acesso é só simulado.

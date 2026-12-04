@@ -121,7 +121,6 @@ export default function Calendario({ aluno, onNavegar, embutido = false }) {
             </li>
           ))}
         </ul>
-        <button className="link" onClick={() => onNavegar('horarios')}>Ver horários da semana <Icone nome="direita" tamanho={16} /></button>
       </div>
     </section>
   )

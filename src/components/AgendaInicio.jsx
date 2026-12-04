@@ -65,7 +65,6 @@ export default function AgendaInicio({ aluno, onNavegar }) {
   const Bloco = ({ aula, d, estilo }) => {
     const c = curso(aula.codigo)
     const id = `${iso(d)}-${aula.inicio}`
-    const agora = aula.agora && iso(d) === hoje.iso
     return (
       <button
         className={`ag-aula ${prefs.cores === 'disciplina' ? c?.cor ?? 'blue' : 'neutra'} ${selecionada?.id === id ? 'ativa' : ''}`}
@@ -79,7 +78,6 @@ export default function AgendaInicio({ aluno, onNavegar }) {
         {prefs.mostrarSala && <span>{aula.sala}</span>}
         {prefs.mostrarProfessor && <span>{c?.professor}</span>}
         {prefs.mostrarTipo && <em>{aula.tipo}</em>}
-        {agora && <strong>AGORA</strong>}
       </button>
     )
   }

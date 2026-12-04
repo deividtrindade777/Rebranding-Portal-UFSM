@@ -14,7 +14,7 @@ export default function Sidebar({ tela, recolhida, onAlternar, onNavegar }) {
       <div className="sidebar-rule" />
       <p className="nav-label">NAVEGAÇÃO</p>
       <nav aria-label="Navegação principal">
-        {telas.map(item => (
+        {telas.filter(t => t.noMenu !== false).map(item => (
           <button
             key={item.id}
             className={`nav-link ${tela === item.id ? 'active' : ''}`}
