@@ -1,29 +1,63 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Icone from './Icone.jsx'
+import brasao from '../assets/brasao-ufsm.png'
 import { hoje } from '../data/personas.js'
 
-export default function Header({ aluno }) {
-  const [notificacoesAbertas, setNotificacoesAbertas] = useState(false)
+export default function Header({ aluno, notificacoes = [], onNavegar }) {
+  const [aberto, setAberto] = useState(false)
+  const [lidas, setLidas] = useState(false)
+  const area = useRef(null)
+  const naoLidas = lidas ? 0 : notificacoes.length
+
+  // Fecha a lista com Esc ou com um clique fora dela.
+  useEffect(() => {
+    if (!aberto) return
+    const tecla = e => e.key === 'Escape' && setAberto(false)
+    const clique = e => !area.current?.contains(e.target) && setAberto(false)
+    document.addEventListener('keydown', tecla)
+    document.addEventListener('mousedown', clique)
+    return () => { document.removeEventListener('keydown', tecla); document.removeEventListener('mousedown', clique) }
+  }, [aberto])
+
+  const alternar = () => { setAberto(!aberto); setLidas(true) }
+  const abrirDestino = n => { setAberto(false); if (n.destino) onNavegar(n.destino) }
+
   return (
     <header className="topbar">
-      <div className="topbar-brand" aria-hidden="true"><span className="brand-mark">◇</span><strong>UFSM</strong></div>
+      <div className="topbar-brand"><img className="brand-mark" src={brasao} alt="" /><strong>UFSM</strong></div>
       <div className="welcome">
         <h1>Olá, {aluno.primeiroNome}</h1>
         <p>{hoje.dataPorExtenso}</p>
       </div>
       <div className="head-actions">
-        <div className="notification-wrap">
+        <div className="notification-wrap" ref={area}>
           <button
-            aria-label="Notificações"
-            aria-expanded={notificacoesAbertas}
+            aria-label={naoLidas ? `Notificações: ${naoLidas} novas` : 'Notificações'}
+            aria-expanded={aberto}
+            aria-controls="lista-notificacoes"
             className="bell"
-            onClick={() => setNotificacoesAbertas(!notificacoesAbertas)}
+            onClick={alternar}
           >
-            <span aria-hidden="true">♧</span>
+            <Icone nome="sino" tamanho={22} />
+            {naoLidas > 0 && <span className="bell-badge" aria-hidden="true">{naoLidas}</span>}
           </button>
-          {notificacoesAbertas && (
-            <div className="notifications" role="status">
+          {aberto && (
+            <div className="notifications" id="lista-notificacoes">
               <strong>Notificações</strong>
-              <p>Você não possui novas notificações.</p>
+              {notificacoes.length === 0
+                ? <p>Você não possui novas notificações.</p>
+                : (
+                  <ul>
+                    {notificacoes.map(n => (
+                      <li key={n.titulo}>
+                        <button onClick={() => abrirDestino(n)}>
+                          <b>{n.titulo}</b>
+                          <span>{n.texto}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
             </div>
           )}
         </div>

@@ -1,4 +1,5 @@
-// Turmas oferecidas na matrícula de 2027/1 para a persona Ana Souza (3º semestre de Sistemas de Informação).
+// Turmas oferecidas na matrícula de 2027/1, por persona. Ana Souza: 3º semestre de Sistemas de Informação
+// (Cenário 1). Rafael Martins: 8º semestre de Ciência da Computação.
 // Dados fictícios. O conflito do Cenário 1 está programado: a Turma 10 de Desenvolvimento Web (optativa)
 // ocorre na segunda às 08:30, no mesmo horário de Programação Orientada a Objetos (obrigatória).
 // A Turma 11 da mesma optativa não tem conflito e é a sugestão do sistema.
@@ -14,7 +15,7 @@ export const BLOCOS = [
   { inicio: '15:30', fim: '17:30' },
 ]
 
-export const disciplinasOfertadas = [
+const ofertaAna = [
   {
     codigo: 'ELC1080', nome: 'Programação Orientada a Objetos', tipo: 'Obrigatória', creditos: 4, cor: 'blue',
     turmas: [
@@ -54,21 +55,58 @@ export const disciplinasOfertadas = [
   },
 ]
 
+const ofertaRafael = [
+  {
+    codigo: 'ELC1111', nome: 'Trabalho de Conclusão de Curso II', tipo: 'Obrigatória', creditos: 4, cor: 'blue',
+    turmas: [
+      { id: 'ELC1111-10', turma: '10', professor: 'Prof. Dr. André Costa', vagas: 15, sala: 'Prédio 07 – Sala 302',
+        aulas: [{ dia: 'Ter', inicio: '13:30' }] },
+    ],
+  },
+  {
+    codigo: 'ELC1120', nome: 'Computação em Nuvem', tipo: 'Optativa', creditos: 4, cor: 'green',
+    turmas: [
+      { id: 'ELC1120-10', turma: '10', professor: 'Prof. Dr. Paulo Mendes', vagas: 9, sala: 'Prédio 07 – Sala 208',
+        aulas: [{ dia: 'Seg', inicio: '10:30' }, { dia: 'Qua', inicio: '10:30' }] },
+    ],
+  },
+  {
+    codigo: 'ELC1125', nome: 'Aprendizado de Máquina', tipo: 'Optativa', creditos: 4, cor: 'purple',
+    turmas: [
+      { id: 'ELC1125-10', turma: '10', professor: 'Profa. Dra. Beatriz Nunes', vagas: 4, sala: 'Prédio 07 – Lab. 104',
+        aulas: [{ dia: 'Seg', inicio: '10:30' }, { dia: 'Qui', inicio: '08:30' }] },
+      { id: 'ELC1125-11', turma: '11', professor: 'Profa. Dra. Beatriz Nunes', vagas: 12, sala: 'Prédio 07 – Lab. 106',
+        aulas: [{ dia: 'Ter', inicio: '15:30' }, { dia: 'Qui', inicio: '15:30' }] },
+    ],
+  },
+  {
+    codigo: 'ELC1130', nome: 'Empreendedorismo em Informática', tipo: 'Optativa', creditos: 2, cor: 'yellow',
+    turmas: [
+      { id: 'ELC1130-10', turma: '10', professor: 'Profa. Dra. Lúcia Ramos', vagas: 25, sala: 'Prédio 07 – Sala 105',
+        aulas: [{ dia: 'Sex', inicio: '08:30' }] },
+    ],
+  },
+]
+
+export const ofertas = { ana: ofertaAna, rafael: ofertaRafael }
+const todasAsDisciplinas = [...ofertaAna, ...ofertaRafael]
+
 const fimDoBloco = inicio => BLOCOS.find(b => b.inicio === inicio)?.fim ?? ''
 
 export function buscarTurma(id) {
-  for (const disciplina of disciplinasOfertadas) {
+  for (const disciplina of todasAsDisciplinas) {
     const turma = disciplina.turmas.find(t => t.id === id)
     if (turma) return { ...turma, disciplina }
   }
   return null
 }
 
-// "Seg e Qua · 08:30–10:30" (todas as turmas do protótipo usam o mesmo horário nos dois dias).
+// "Seg e Qua · 08:30–10:30"; se os horários diferem entre os dias, "Seg 10:30–12:30, Qui 08:30–10:30".
 export function descreverHorario(turma) {
-  const dias = turma.aulas.map(a => a.dia).join(' e ')
+  const inicios = new Set(turma.aulas.map(a => a.inicio))
+  if (inicios.size > 1) return turma.aulas.map(a => `${a.dia} ${a.inicio}–${fimDoBloco(a.inicio)}`).join(', ')
   const { inicio } = turma.aulas[0]
-  return `${dias} · ${inicio}–${fimDoBloco(inicio)}`
+  return `${turma.aulas.map(a => a.dia).join(' e ')} · ${inicio}–${fimDoBloco(inicio)}`
 }
 
 export function descreverHorarioPorExtenso(turma) {

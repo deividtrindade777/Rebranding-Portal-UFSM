@@ -4,8 +4,6 @@
 .mat-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mat h3:focus,.mat-titulo-etapa:focus{outline:0}
 .mat .botao:disabled{background:#9fb2c8;cursor:not-allowed}
-.botao.secundario{border:1px solid #9fbad6;background:#fff;color:var(--navy)}
-.botao.secundario:hover{background:#edf5fd}
 
 /* Guia de etapas */
 .mat-etapas{display:flex;gap:8px;margin:0 0 22px;padding:0;list-style:none;counter-reset:etapa}
@@ -47,13 +45,13 @@
 .mat-turma-info b,.mat-turma-info span{display:block}
 .mat-turma-info b{font-size:14px}
 .mat-turma-info span{margin-top:3px;color:var(--muted);font-size:13px}
-.mat .mat-sala{color:var(--ink);font-weight:700}
-.mat .mat-sala:before{content:"📍 ";font-weight:400}
+.mat .mat-sala{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:700}
+.mat .mat-sala .icone{flex:none;color:var(--muted)}
 .mat-vagas{color:var(--muted);font-size:12px;white-space:nowrap}
 
 /* Alerta de conflito (Processamento 1) */
 .mat-alerta{padding:14px 16px;border:1px solid #f1c2bd;border-left:5px solid #c84233;border-radius:10px;background:#fff4f2;color:#6f1610}
-.mat-alerta>b{font-size:15px}
+.mat-alerta>b{display:inline-flex;align-items:center;gap:6px;font-size:15px}
 .mat-alerta p{margin:6px 0 0;line-height:1.5}
 .mat-alerta-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 
@@ -104,7 +102,8 @@
 .mat-sucesso p{margin:8px 0 0}
 .mat-sucesso-icone{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-size:24px;font-weight:800}
 .mat-protocolo{font-family:'JetBrains Mono';font-size:16px;letter-spacing:.5px}
-.mat-acoes-finais{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 28px}
+.mat-acoes-finais{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0 28px}
+.mat-acoes-finais .botao{display:inline-flex;align-items:center;gap:8px}
 .mat-mapa{margin:0;padding:0;list-style:none;border:1px solid #c9dbef;border-radius:12px;background:#fff}
 .mat-mapa li{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:14px 18px;border-bottom:1px solid #e6edf5}
 .mat-mapa li:last-child{border:0}

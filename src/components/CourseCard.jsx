@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import Icone from './Icone.jsx'
 import { faltasPorData, formatarNota, frequencia, ultimaNotaLancada } from '../data/academico.js'
 
 const TEMPO_DE_CARGA = 800
@@ -59,7 +60,7 @@ export default function CourseCard({ curso }) {
 
         <div className="curso-rodape">
           <span>Próxima aula: <b>{curso.proximaAula}</b></span>
-          <span className="ver-detalhes">{aberto ? 'Fechar detalhes ▴' : 'Ver detalhes ▾'}</span>
+          <span className="ver-detalhes">{aberto ? 'Fechar detalhes' : 'Ver detalhes'} <Icone nome={aberto ? 'acima' : 'abaixo'} tamanho={16} /></span>
         </div>
       </button>
 

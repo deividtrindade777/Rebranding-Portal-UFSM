@@ -16,14 +16,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 /* Barra lateral (desktop) */
 .sidebar{position:fixed;inset:0 auto 0 0;width:248px;display:flex;flex-direction:column;background:var(--navy);color:#dbe9fa;z-index:2}
 .brand{position:relative;height:110px;padding:0 28px;display:flex;align-items:center;gap:15px}
-.brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #6886a7;border-radius:9px;background:#294f7b;color:#fff;font-size:31px}
+.brand-mark{width:48px;height:48px;flex:none;padding:5px;border-radius:10px;background:#fff;object-fit:contain}
+.icone{display:block;flex:none}
 .brand strong{display:block;font:24px 'DM Serif Display';color:#fff}
 .brand span{display:block;margin-top:3px;color:#8bafd3;font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap}
 .sidebar-rule{height:1px;background:#294c75}
 .nav-label{margin:22px 28px 9px;color:#8bafd3;font-size:11px;font-weight:800;letter-spacing:1px}
 .sidebar nav{padding:0 13px}
 .nav-link{position:relative;width:100%;height:48px;padding:0 17px;display:flex;align-items:center;gap:16px;border-radius:7px;color:#c3d7ec;text-align:left;font-size:15px}
-.nav-link span{width:20px;font-size:20px;text-align:center}
+.nav-link .icone{width:20px}
 .nav-link:hover{background:#1d4673}
 .nav-link.active{color:#fff;background:#315981;font-weight:700}
 .nav-link.active:before{position:absolute;left:-13px;width:3px;height:48px;border-radius:0 2px 2px 0;background:#fff;content:""}
@@ -34,7 +35,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 .semester span{margin-top:5px;color:#a9c6e3;font-size:12px}
 
 .sidebar,.app main{transition:width .32s cubic-bezier(.2,.75,.2,1),margin-left .32s cubic-bezier(.2,.75,.2,1)}
-.collapse-button{position:absolute;right:-13px;top:36px;z-index:5;width:27px;height:27px;border:1px solid #9bb5d0;border-radius:50%;background:#fff;color:var(--navy);font-size:23px;line-height:20px;box-shadow:0 3px 10px #071d3730;opacity:0;transition:opacity .2s,transform .2s}
+.collapse-button{position:absolute;right:-13px;top:36px;z-index:5;width:27px;height:27px;display:grid;place-items:center;border:1px solid #9bb5d0;border-radius:50%;background:#fff;color:var(--navy);box-shadow:0 3px 10px #071d3730;opacity:0;transition:opacity .2s,transform .2s}
 .sidebar:hover .collapse-button,.collapse-button:focus-visible{opacity:1}
 .collapse-button:hover{transform:scale(1.08);background:#edf5fd}
 .sidebar.collapsed{width:76px}
@@ -52,15 +53,23 @@ main{width:calc(100% - 248px);margin-left:248px}
 /* Barra superior */
 .topbar{height:80px;padding:0 32px 0 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--line)}
 .topbar-brand{display:none;align-items:center;gap:10px}
-.topbar-brand .brand-mark{width:36px;height:36px;font-size:22px}
+.topbar-brand .brand-mark{width:38px;height:38px;padding:3px;border:1px solid var(--line)}
 .topbar-brand strong{font:22px 'DM Serif Display';color:var(--navy)}
 .welcome h1{margin:0;font-size:20px;letter-spacing:-.4px}
 .welcome p{margin:6px 0 0;color:var(--muted);font-size:15px}
 .head-actions{display:flex;align-items:center;gap:20px}
-.bell{width:45px;height:45px;border:1px solid #c7d9ed;border-radius:8px;color:#3e668f;font-size:22px}
+.bell{position:relative;width:45px;height:45px;display:grid;place-items:center;border:1px solid #c7d9ed;border-radius:8px;color:#3e668f}
+.bell:hover{background:#f1f7fd}
+.bell-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border:2px solid #fff;border-radius:10px;background:#c84233;color:#fff;font-size:11px;font-weight:800}
 .notification-wrap{position:relative}
-.notifications{position:absolute;top:52px;right:0;z-index:4;width:230px;padding:15px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 8px 24px #0f346024}
+.notifications{position:absolute;top:52px;right:0;z-index:12;width:290px;padding:15px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 8px 24px #0f346024}
 .notifications p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.notifications ul{margin:8px 0 0;padding:0;list-style:none}
+.notifications li button{width:100%;min-height:44px;padding:10px 8px;border-radius:7px;text-align:left}
+.notifications li button:hover{background:#f1f7fd}
+.notifications li+li{border-top:1px solid #e6edf5}
+.notifications li b,.notifications li span{display:block}
+.notifications li span{margin-top:3px;color:var(--muted);font-size:13px}
 .profile{display:flex;align-items:center;gap:12px;padding-left:19px;border-left:1px solid var(--line);text-align:right}
 .profile b,.profile span{display:block}
 .profile span{margin-top:4px;color:var(--muted);font-size:12px}
@@ -79,15 +88,21 @@ main{width:calc(100% - 248px);margin-left:248px}
 .vazio{padding:28px;border:1px dashed #b7cbe2;border-radius:12px;background:#fff}
 .vazio p{margin:0 0 16px}
 
-/* Aviso de matrícula (esboço da frente Matrícula) */
+/* Aviso de matrícula (frente Matrícula) */
 .aviso-matricula{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding:18px 22px;border:1px solid #b9e0c7;border-left:5px solid var(--green);border-radius:10px;background:#eef8f1}
 .aviso-matricula h2{margin:0;font-size:17px;color:#14612f}
 .aviso-matricula p{margin:5px 0 0;color:#2f5a3f}
+.aviso-matricula h2{display:flex;align-items:center;gap:6px}
+.aviso-matricula.enviada{border-color:#bcd6ef;border-left-color:var(--link);background:#f1f7fd}
+.aviso-matricula.enviada h2{color:var(--navy)}
+.aviso-matricula.enviada p{color:#2c4f75}
+.botao.secundario{border:1px solid #9fbad6;background:#fff;color:var(--navy)}
+.botao.secundario:hover{background:#edf5fd}
 
 /* Resumo */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .stat-card{height:118px;padding:22px 25px;display:flex;align-items:center;gap:20px;border:1px solid #c9dbef;border-radius:12px;background:#fff}
-.stat-icon{width:43px;text-align:center;font-size:31px}
+.stat-icon{width:43px;display:grid;place-items:center}
 .stat-icon.blue{color:#2071aa}
 .stat-icon.green{color:#2f9c5c}
 .stat-icon.purple{color:#604186}
@@ -125,7 +140,7 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
 .ultima-nota{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:#f1f6fb;font-size:14px}
 .curso-rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #d2dfec;color:var(--muted);font-size:13px}
 .curso-rodape b{color:var(--ink)}
-.ver-detalhes{color:var(--link);font-weight:700;white-space:nowrap}
+.ver-detalhes{display:inline-flex;align-items:center;gap:4px;color:var(--link);font-weight:700;white-space:nowrap}
 .curso-detalhe{padding:2px 24px 20px;border-top:1px solid #e2eaf3;background:#fbfdff}
 .carregando{display:flex;align-items:center;gap:10px;margin:0;padding:16px 0;color:#3d5f86}
 .spinner{width:18px;height:18px;flex:none;border:3px solid #cfe0f1;border-top-color:var(--navy);border-radius:50%;animation:girar .8s linear infinite}
@@ -199,6 +214,7 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
   .topbar{height:64px;padding:0 16px}
   .topbar-brand{display:flex}
   .welcome,.profile{display:none}
+  .notifications{position:fixed;top:64px;left:12px;right:12px;width:auto}
   .page{padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
   .stats{display:none}
   .dashboard-grid{gap:26px;margin-top:0}
@@ -212,7 +228,6 @@ code{color:var(--course);font:700 13px 'JetBrains Mono'}
 
   .bottom-nav{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);padding:0 4px env(safe-area-inset-bottom);border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 16px #0f34601a}
   .bottom-nav button{position:relative;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#4f6f95}
-  .bottom-nav span{font-size:20px;line-height:1}
   .bottom-nav b{font-size:12px;font-weight:600;line-height:1.15;text-align:center}
   .bottom-nav button.active{color:var(--navy)}
   .bottom-nav button.active b{font-weight:800}

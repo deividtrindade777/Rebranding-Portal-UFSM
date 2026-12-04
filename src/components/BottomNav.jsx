@@ -1,4 +1,5 @@
 import { telas } from '../navegacao.js'
+import Icone from './Icone.jsx'
 
 // Barra de navegação inferior do celular (Cenário 2, Req 05): sempre com texto, ao alcance do polegar.
 export default function BottomNav({ tela, onNavegar }) {
@@ -11,7 +12,7 @@ export default function BottomNav({ tela, onNavegar }) {
           aria-current={tela === item.id ? 'page' : undefined}
           onClick={() => onNavegar(item.id)}
         >
-          <span aria-hidden="true">{item.icone}</span>
+          <Icone nome={item.icone} tamanho={22} />
           <b>{item.rotulo}</b>
         </button>
       ))}

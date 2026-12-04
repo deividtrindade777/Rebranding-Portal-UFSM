@@ -7,13 +7,15 @@ import NotasFrequencia from './screens/NotasFrequencia.jsx'
 import Horarios from './screens/Horarios.jsx'
 import Documentos from './screens/Documentos.jsx'
 import Matricula from './matricula/Matricula.jsx'
-import { personaDaUrl } from './data/personas.js'
+import { periodoMatricula, personaDaUrl } from './data/personas.js'
 import { telas } from './navegacao.js'
 
 export default function App() {
   const [aluno] = useState(personaDaUrl)
   const [tela, setTela] = useState('inicio')
   const [recolhida, setRecolhida] = useState(false)
+  // Solicitação de matrícula enviada nesta sessão (Cena 4 do MoLIC). Fica no App para o Início e o aviso saberem dela.
+  const [solicitacao, setSolicitacao] = useState(null)
   const conteudo = useRef(null)
   const primeiraRenderizacao = useRef(true)
 
@@ -26,11 +28,18 @@ export default function App() {
     conteudo.current?.focus()
   }, [tela])
 
+  const notificacoes = [
+    solicitacao
+      ? { titulo: 'Matrícula registrada', texto: `Protocolo ${solicitacao.protocolo}`, destino: 'matricula' }
+      : { titulo: `Matrícula ${periodoMatricula.semestre} aberta`, texto: `Solicite suas turmas até ${periodoMatricula.ate}`, destino: 'matricula' },
+    ...aluno.notificacoes,
+  ]
+
   const telasDoApp = {
-    inicio: <Inicio aluno={aluno} onNavegar={navegar} />,
+    inicio: <Inicio aluno={aluno} onNavegar={navegar} solicitacao={solicitacao} />,
     notas: <NotasFrequencia aluno={aluno} />,
     horarios: <Horarios aluno={aluno} />,
-    matricula: <Matricula aluno={aluno} onVoltar={() => navegar('inicio')} />,
+    matricula: <Matricula aluno={aluno} solicitacao={solicitacao} onRegistrar={setSolicitacao} onVoltar={() => navegar('inicio')} />,
     documentos: <Documentos />,
   }
 
@@ -39,7 +48,7 @@ export default function App() {
       <a className="pular" href="#conteudo">Pular para o conteúdo</a>
       <Sidebar tela={tela} recolhida={recolhida} onAlternar={() => setRecolhida(v => !v)} onNavegar={navegar} />
       <main>
-        <Header aluno={aluno} />
+        <Header aluno={aluno} notificacoes={notificacoes} onNavegar={navegar} />
         <div className="page" id="conteudo" ref={conteudo} tabIndex={-1}>{telasDoApp[tela]}</div>
       </main>
       <BottomNav tela={tela} onNavegar={navegar} />

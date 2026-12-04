@@ -1,3 +1,4 @@
+import Icone from '../components/Icone.jsx'
 import CourseCard from '../components/CourseCard.jsx'
 import ScheduleList from '../components/ScheduleList.jsx'
 import AvisoMatricula from '../matricula/AvisoMatricula.jsx'
@@ -7,25 +8,25 @@ import { hoje, semestreAtual } from '../data/personas.js'
 function Stat({ simbolo, valor, titulo, nota, cor }) {
   return (
     <article className="stat-card">
-      <span className={`stat-icon ${cor}`} aria-hidden="true">{simbolo}</span>
+      <span className={`stat-icon ${cor}`}><Icone nome={simbolo} tamanho={30} /></span>
       <div><strong>{valor}</strong><b>{titulo}</b><small>{nota}</small></div>
     </article>
   )
 }
 
-export default function Inicio({ aluno, onNavegar }) {
+export default function Inicio({ aluno, onNavegar, solicitacao }) {
   const aulasDeHoje = aluno.horarios.filter(a => a.dia === hoje.diaDaSemana)
   const frequenciaMedia = Math.round(aluno.cursos.reduce((soma, c) => soma + frequencia(c).percentual, 0) / aluno.cursos.length)
 
   return (
     <>
-      <AvisoMatricula onRealizarMatricula={() => onNavegar('matricula')} />
+      <AvisoMatricula solicitacao={solicitacao} onRealizarMatricula={() => onNavegar('matricula')} />
 
       <section className="stats" aria-label="Resumo acadêmico">
-        <Stat simbolo="▥" valor={aluno.cursos.length} titulo="Disciplinas em andamento" nota={semestreAtual} cor="blue" />
-        <Stat simbolo="▥" valor={`${frequenciaMedia}%`} titulo="Frequência média" nota="neste semestre" cor="green" />
-        <Stat simbolo="▰" valor={aluno.indiceDesempenho} titulo="Índice de desempenho" nota="acumulado" cor="purple" />
-        <Stat simbolo="✓" valor={aluno.creditosCursados} titulo="Créditos cursados" nota={`de ${aluno.creditosTotais} totais`} cor="mint" />
+        <Stat simbolo="livro" valor={aluno.cursos.length} titulo="Disciplinas em andamento" nota={semestreAtual} cor="blue" />
+        <Stat simbolo="calendario" valor={`${frequenciaMedia}%`} titulo="Frequência média" nota="neste semestre" cor="green" />
+        <Stat simbolo="grafico" valor={aluno.indiceDesempenho} titulo="Índice de desempenho" nota="acumulado" cor="purple" />
+        <Stat simbolo="medalha" valor={aluno.creditosCursados} titulo="Créditos cursados" nota={`de ${aluno.creditosTotais} totais`} cor="mint" />
       </section>
 
       <div className="dashboard-grid">

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import GradeSemanal from './GradeSemanal.jsx'
+import Icone from '../components/Icone.jsx'
 import {
-  buscarTurma, descreverHorario, descreverHorarioPorExtenso, disciplinasOfertadas, sugerirTurma, turmasEmConflito,
+  buscarTurma, descreverHorario, descreverHorarioPorExtenso, ofertas, sugerirTurma, turmasEmConflito,
 } from './dadosMatricula.js'
 import { periodoMatricula } from '../data/personas.js'
 import './matricula.css'
@@ -10,17 +11,19 @@ import './matricula.css'
 // Cena 2: seleção de turmas com grade semanal (Processamento 1 valida choque de horário e sugere outra turma).
 // Cena 3: revisão, com "Voltar e alterar" (fala de ruptura de volta à Cena 2).
 // Processamento 2: registra a solicitação e gera o protocolo. Cena 4: confirmação e comprovante.
-// Contrato com a base: recebe `aluno` (persona atual) e `onVoltar` (volta ao Início).
+// Contrato com a base: recebe `aluno` (persona atual), `solicitacao` (já enviada nesta sessão, ou null),
+// `onRegistrar` (guarda a solicitação no App) e `onVoltar` (volta ao Início).
 
 const ETAPAS = ['Seleção de disciplinas', 'Revisão da grade', 'Confirmação']
 const TEMPO_DE_REGISTRO = 1200
 
-export default function Matricula({ aluno, onVoltar }) {
-  const [etapa, setEtapa] = useState(1)
-  const [ids, setIds] = useState([]) // ordem de escolha: a última turma escolhida é a "nova" num conflito
+export default function Matricula({ aluno, solicitacao, onRegistrar, onVoltar }) {
+  const disciplinasOfertadas = ofertas[aluno.id] ?? ofertas.ana
+  // Se a solicitação já foi enviada, reabre direto na confirmação (Cena 4).
+  const [etapa, setEtapa] = useState(solicitacao ? 3 : 1)
+  const [ids, setIds] = useState(solicitacao?.ids ?? []) // ordem de escolha: a última turma escolhida é a "nova" num conflito
   const [dicaAberta, setDicaAberta] = useState(true)
   const [registrando, setRegistrando] = useState(false)
-  const [solicitacao, setSolicitacao] = useState(null)
   const titulo = useRef(null)
   const primeiraEtapa = useRef(true)
   const timer = useRef(null)
@@ -54,7 +57,8 @@ export default function Matricula({ aluno, onVoltar }) {
     setRegistrando(true)
     timer.current = setTimeout(() => {
       const agora = new Date()
-      setSolicitacao({
+      onRegistrar({
+        ids,
         protocolo: `MAT-${periodoMatricula.semestre.replace('/', '')}-${String(Math.floor(100000 + Math.random() * 900000))}`,
         dataHora: agora.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
       })
@@ -111,11 +115,11 @@ export default function Matricula({ aluno, onVoltar }) {
                           aria-pressed={escolhida}
                           onClick={() => alternarTurma(turma)}
                         >
-                          <span className="mat-check" aria-hidden="true">{escolhida ? '✓' : ''}</span>
+                          <span className="mat-check" aria-hidden="true">{escolhida && <Icone nome="check" tamanho={16} />}</span>
                           <span className="mat-turma-info">
                             <b>Turma {t.turma} · {descreverHorario(t)}</b>
                             <span>{t.professor}</span>
-                            <span className="mat-sala">{t.sala}</span>
+                            <Sala sala={t.sala} />
                           </span>
                           <span className="mat-vagas">{t.vagas} vagas</span>
                         </button>
@@ -165,7 +169,7 @@ export default function Matricula({ aluno, onVoltar }) {
                   <div><code>{t.disciplina.codigo}</code><b>{t.disciplina.nome}</b><small>Turma {t.turma} · {t.disciplina.tipo} · {t.disciplina.creditos} créditos</small></div>
                   <dl>
                     <div><dt>Horário</dt><dd>{descreverHorarioPorExtenso(t)}</dd></div>
-                    <div><dt>Local</dt><dd className="mat-sala">{t.sala}</dd></div>
+                    <div><dt>Local</dt><dd><Sala sala={t.sala} /></dd></div>
                     <div><dt>Professor</dt><dd>{t.professor}</dd></div>
                   </dl>
                 </li>
@@ -186,7 +190,7 @@ export default function Matricula({ aluno, onVoltar }) {
       {etapa === 3 && solicitacao && (
         <>
           <div className="mat-sucesso" role="status">
-            <span className="mat-sucesso-icone" aria-hidden="true">✓</span>
+            <span className="mat-sucesso-icone" aria-hidden="true"><Icone nome="check" tamanho={26} /></span>
             <div>
               <h3 ref={titulo} tabIndex={-1}>Sua solicitação de matrícula foi registrada com sucesso!</h3>
               <p>Protocolo <b className="mat-protocolo">{solicitacao.protocolo}</b> · {solicitacao.dataHora}</p>
@@ -195,20 +199,25 @@ export default function Matricula({ aluno, onVoltar }) {
           </div>
 
           <div className="mat-acoes-finais">
-            <button className="botao" onClick={() => baixarComprovante(aluno, turmas, creditos, solicitacao)}>⭳ Baixar comprovante</button>
+            <button className="botao" onClick={() => baixarComprovante(aluno, turmas, creditos, solicitacao)}><Icone nome="baixar" tamanho={18} /> Baixar comprovante</button>
             <button className="botao secundario" onClick={onVoltar}>Voltar ao início</button>
+            <button className="link" onClick={() => setEtapa(1)}>Alterar solicitação</button>
           </div>
 
           <h4 className="mat-subtitulo">Onde serão suas aulas</h4>
           <ul className="mat-mapa">
             {turmas.map(t => (
-              <li key={t.id}><b>{t.disciplina.nome}</b><span>{descreverHorario(t)}</span><span className="mat-sala">{t.sala}</span></li>
+              <li key={t.id}><b>{t.disciplina.nome}</b><span>{descreverHorario(t)}</span><Sala sala={t.sala} /></li>
             ))}
           </ul>
         </>
       )}
     </section>
   )
+}
+
+function Sala({ sala }) {
+  return <span className="mat-sala"><Icone nome="local" tamanho={14} />{sala}</span>
 }
 
 function Etapas({ atual }) {
@@ -219,7 +228,7 @@ function Etapas({ atual }) {
         const estado = n < atual ? 'feita' : n === atual ? 'atual' : ''
         return (
           <li key={nome} className={estado} aria-current={n === atual ? 'step' : undefined}>
-            <span aria-hidden="true">{n < atual ? '✓' : n}</span>
+            <span aria-hidden="true">{n < atual ? <Icone nome="check" tamanho={16} /> : n}</span>
             <b>{nome}</b>
             {n < atual && <span className="mat-oculto"> (concluída)</span>}
           </li>
@@ -234,7 +243,7 @@ function AlertaConflito({ conflito, onTrocar, onRemover }) {
   const horario = nova.aulas.find(a => outras.some(o => o.aulas.some(b => b.dia === a.dia && b.inicio === a.inicio)))
   return (
     <div className="mat-alerta" role="alert">
-      <b>⚠ Conflito de horário</b>
+      <b><Icone nome="alerta" tamanho={18} /> Conflito de horário</b>
       <p>
         <strong>{nova.disciplina.nome}</strong> (Turma {nova.turma}) ocorre no mesmo horário de{' '}
         <strong>{outras.map(o => o.disciplina.nome).join(', ')}</strong> ({descreverHorarioPorExtenso({ aulas: [horario] })}).
