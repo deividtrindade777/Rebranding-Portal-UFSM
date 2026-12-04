@@ -52,13 +52,6 @@ export default function Inicio({ aluno, onNavegar }) {
             <button onClick={() => onNavegar('documentos')}>Todos os documentos <span aria-hidden="true">→</span></button>
           </section>
 
-          <section className="ru-card" aria-labelledby="ru">
-            <div className="ru-heading"><span id="ru">RESTAURANTE UNIVERSITÁRIO</span><b>RU CENTRAL</b></div>
-            <p>Saldo disponível</p>
-            <div className="balance">R$ 42,00</div>
-            <small>7 refeições · R$ 6,00 por refeição</small>
-            <div className="menu"><span>ALMOÇO DE HOJE</span><p>Arroz integral, feijão, frango grelhado e salada fresca.</p></div>
-          </section>
         </div>
       </div>
     </>
